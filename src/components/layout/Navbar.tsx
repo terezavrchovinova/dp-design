@@ -1,8 +1,6 @@
-import * as m from 'motion/react-m'
 import logo from '@/assets/icons/dp_icon_white.svg'
 import { Button } from '@/components/ui/Button'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { DEFAULT_TRANSITION } from '@/constants/motion'
 import { NAV_ITEMS } from '@/constants/navigation'
 import { useTranslation } from '@/translations'
 
@@ -18,11 +16,8 @@ export const Navbar = ({ menuOpen, setMenuOpen }: NavbarProps) => {
   const email = t('contact.email')
 
   return (
-    <m.nav
-      initial={{ opacity: 0, y: -16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={DEFAULT_TRANSITION}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-border navbar-safe-area bg-dark/85 backdrop-blur-md"
+    <nav
+      className="animate-enter-fade [--enter-y:-16px] fixed top-0 left-0 right-0 z-50 border-b border-border navbar-safe-area bg-dark/85 backdrop-blur-md"
       aria-label="Main navigation"
     >
       <div className="hidden xl:flex xl:items-center xl:justify-between w-full relative">
@@ -85,6 +80,6 @@ export const Navbar = ({ menuOpen, setMenuOpen }: NavbarProps) => {
           &#9776;
         </button>
       </div>
-    </m.nav>
+    </nav>
   )
 }

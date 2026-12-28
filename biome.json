@@ -65,16 +65,6 @@
   },
   "overrides": [
     {
-      "includes": ["src/components/ui/LazyLottie.tsx"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "useSemanticElements": "off"
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/components/ui/LanguageSwitcher.tsx"],
       "linter": {
         "rules": {

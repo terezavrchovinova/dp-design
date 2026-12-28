@@ -31,12 +31,8 @@ const VIEWPORT = { once: true, margin: '-50px' } as const
 export const VIEWPORT_CLOSE = { once: true, margin: '-30px' } as const
 export const VIEWPORT_NEAR = { once: true, margin: '-20px' } as const
 
-/** Entrance delays (seconds) for the hero sequence and one-off staggered items. */
+/** Entrance delays (seconds) for one-off staggered items. */
 export const ENTRANCE_DELAY = {
-  heroTag: 0.1,
-  heroTitle: 0.2,
-  heroSubtitle: 0.3,
-  heroActions: 0.4,
   cta: 0.15,
   school: 0.1,
 } as const

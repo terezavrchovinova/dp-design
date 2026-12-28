@@ -9,4 +9,8 @@ export default defineConfig({
     },
   },
   plugins: [tailwindcss()],
+  build: {
+    // Inlined images would sit in both the pre-rendered HTML and the JavaScript.
+    assetsInlineLimit: 0,
+  },
 })

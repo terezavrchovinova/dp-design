@@ -10,8 +10,8 @@ You are a web-performance specialist for a single-page portfolio (Preact + Vite)
 
 - **Lazy loading.** In `src/App.tsx`, `Home`, `Navbar`, `MobileMenu`, `Footer` and `ScrollAnimation` are eager; `Projects`, `WhatIDo`, `About`, `Contact` are `React.lazy` + `Suspense`. Vercel Analytics and Speed Insights are lazy too and mount only in production builds outside localhost. New heavy sections follow the lazy pattern.
 - **ScrollAnimation** is desktop-only (`hidden xl:block`, xl = 1280px) but is still in the eager bundle and mounted (just `display: none`) on small screens.
-- **Lottie** goes through `src/components/ui/LazyLottie.tsx`, which dynamically imports `lottie-web/build/player/lottie_light` (the `lottie-web` package, light build). New animations use this component, never a static import.
-- **Chunking and build** use Vite's defaults; `vite.config.ts` has no `build` options. Lottie, Analytics and Speed Insights get their own chunks because they are dynamic imports. Check the emitted chunk names and `dist/index.html` after any change.
+- **Pre-rendering.** `scripts/prerender.ts` writes the rendered page and the stylesheet into `dist/index.html`. First-screen entrances are CSS so they need no JavaScript. Keep the gzipped HTML around 15 kB.
+- **Chunking and build** use Vite's defaults; `vite.config.ts` only sets `assetsInlineLimit: 0`, because inlined images would be sent twice. Analytics and Speed Insights get their own chunks because they are dynamic imports. Check the emitted chunk names and `dist/index.html` after any change.
 - **Images:** project thumbnails are WebP (desktop + mobile) under `src/assets/project_thumbnails/`.
 
 ## Responsibilities

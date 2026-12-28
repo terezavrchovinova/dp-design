@@ -21,6 +21,7 @@ export default defineConfig({
         'dist/',
         'src/main.tsx',
         'src/App.tsx',
+        'src/prerender.tsx',
       ],
       // Allow lower coverage for specific files where some branches are tested via e2e
       thresholds: {

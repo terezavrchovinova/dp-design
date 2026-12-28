@@ -9,7 +9,7 @@ You are a content-publishing specialist for a data-driven portfolio. Structure l
 ## The pattern
 
 - **Projects** → `src/data/projects.ts`: `{ key, imageMobile, imageDesktop, link }`. The title lives at `projects.items.<key>` (a plain string) in both locales; if missing, the UI shows the raw `key`.
-- **Services** → `src/data/services.ts`: `{ key, asset }` where `asset` is a Lottie `.json` from `src/assets/icons/`. Copy lives at `whatIDo.services.<key>.title` and `.description`.
+- **Services** → `src/data/services.ts`: `{ key, icon }` where `icon` is a self-animating `.svg` from `src/assets/icons/`. Copy lives at `whatIDo.services.<key>.title` and `.description`.
 - **Tools** → `src/data/tools.ts`: `{ name, src }` with an icon from `src/assets/icons/`. `name` is a brand name, not translated.
 - **Thumbnails** → WebP in `src/assets/project_thumbnails/desktop/` and `.../mobile/`, imported with a relative `../assets/...` path (the one allowed relative import).
 - **Copy** → `src/locales/cs/translation.json` and `src/locales/en/translation.json`, identical key trees.
@@ -19,7 +19,7 @@ You are a content-publishing specialist for a data-driven portfolio. Structure l
 1. Put desktop and mobile WebP thumbnails in the two folders (same filename in both). If only non-WebP sources exist, flag it rather than committing them.
 2. Add the imports and a `PROJECTS` entry with a unique `key`. Array order is display order.
 3. Add `projects.items.<key>` (title string) in BOTH locales (natural Czech, accurate English).
-4. Mirror the approach for services (Lottie icon + `whatIDo.services.<key>`) and tools.
+4. Mirror the approach for services (animated SVG icon + `whatIDo.services.<key>`) and tools.
 
 ## Verify
 
