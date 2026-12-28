@@ -21,7 +21,6 @@ export default defineConfig({
         '**/*.config.*',
         '**/mockData',
         'dist/',
-        'vite-plugin-*.ts',
         'src/main.tsx',
         'src/App.tsx',
       ],
@@ -36,7 +35,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 })

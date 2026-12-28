@@ -13,7 +13,7 @@ You are a testing specialist for a React 19 + TypeScript + Vite portfolio using 
 - Setup (`src/tests/setup.ts`) mocks `matchMedia`, `IntersectionObserver`, canvas and `SVGPathElement.getTotalLength`. Extend it only for something genuinely global.
 - Assert copy through translation keys, not literals, so tests pass in either language. Prefer role/label queries.
 - e2e specs are in `e2e/`; use `e2e/utils/translations.ts` (`getTranslation`, `getTextPattern`) for copy. `playwright.config.ts` starts the dev server itself. CI runs `--project=chromium` only; `npm run test:e2e` runs five browser projects and needs `npx playwright install`.
-- Coverage thresholds are in `vitest.config.ts` and apply only to `npm run test:coverage` (a local check; CI runs plain `npm run test`). `main.tsx`, `App.tsx` and `vite-plugin-*` are excluded — e2e is their only coverage.
+- Coverage thresholds are in `vitest.config.ts` and apply only to `npm run test:coverage` (which CI runs). `main.tsx` and `App.tsx` are excluded — e2e is their only coverage.
 
 ## Process
 

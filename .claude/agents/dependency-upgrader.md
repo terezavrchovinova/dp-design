@@ -8,13 +8,13 @@ You are a dependency-upgrade specialist for a React 19 + TypeScript + Vite portf
 
 ## Process
 
-1. **Survey.** Read `package.json`, run `npm outdated`; split into patch/minor (low risk) and major (breaking-change risk). Dependabot (`.github/dependabot.yml`) already opens weekly npm PRs, so check open PRs/branches for overlap.
+1. **Survey.** Read `package.json`, run `npm outdated`; split into patch/minor (low risk) and major (breaking-change risk). Dependabot (`.github/dependabot.yml`) already opens weekly npm PRs (minor and patch grouped into one), so check open PRs/branches for overlap.
 2. **Research majors.** For every major jump read the changelog/migration guide (WebFetch/WebSearch). Note breaking changes that touch this codebase. Load-bearing spots to re-check:
    - **React / react-dom** with `@types/react*` — keep in lockstep.
-   - **Vite** + `@vitejs/plugin-react` + `@tailwindcss/vite` — the two repo-root plugins (`vite-plugin-critical-css.ts`, `vite-plugin-optimize-head.ts`) use the plugin `writeBundle`/`generateBundle` hooks and regex-edit `dist/index.html`; `manualChunks` in `vite.config.ts` depends on bundler module ids and chunk naming. Build and read `dist/index.html` plus the chunk list.
+   - **Vite** + `@vitejs/plugin-react` + `@tailwindcss/vite` — the config uses Vite's build defaults. Build and compare the chunk list and sizes.
    - **Tailwind v4** — CSS-first config in `src/index.css` (`@theme`), no JS config.
    - **TypeScript** — project references (`tsconfig.app.json` / `tsconfig.node.json`) are checked by `tsc -b` in `npm run build`; majors can change defaults.
-   - **Vitest** with `@vitest/coverage-v8` and `@vitest/ui` — same major.
+   - **Vitest** with `@vitest/coverage-v8` — same major.
    - **lottie-web** — `LazyLottie.tsx` imports `lottie-web/build/player/lottie_light`; re-verify that path exists and the build still splits it into its own chunk.
    - **motion** — components use `motion/react` (LazyMotion in `main.tsx`); check API renames.
    - **Biome** — `biome.json` schema and rule names change between majors; run `npx biome migrate` if the schema complains. It formats code files only.
