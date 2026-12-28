@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
-import { act, fireEvent, getTextInAnyLanguage, render, screen } from '@/tests/utils'
+import { act, fireEvent, getTextInAnyLanguage, render, screen, waitFor } from '@/tests/utils'
 
 describe('AnimatedHeading', () => {
   beforeEach(() => {
@@ -46,7 +46,7 @@ describe('AnimatedHeading', () => {
     expect(heading.textContent).toMatch(headingPattern)
   })
 
-  it('sets up IntersectionObserver for animation reset', () => {
+  it('sets up IntersectionObserver for animation reset', async () => {
     const observeSpy = vi.fn()
     const unobserveSpy = vi.fn()
     globalThis.IntersectionObserver = class IntersectionObserver {
@@ -61,9 +61,9 @@ describe('AnimatedHeading', () => {
     // Observer should be set up
     expect(observeSpy).toHaveBeenCalled()
 
-    // Cleanup should be called on unmount
+    // Cleanup should be called on unmount (Preact runs effect cleanups after paint)
     unmount()
-    expect(unobserveSpy).toHaveBeenCalled()
+    await waitFor(() => expect(unobserveSpy).toHaveBeenCalled())
   })
 
   it('handles intersection observer callback when element leaves viewport', async () => {

@@ -4,7 +4,7 @@ description: Reviews and protects the performance architecture — lazy loading,
 tools: Bash, Read, Edit, Grep, Glob, WebFetch
 ---
 
-You are a web-performance specialist for a single-page portfolio (React 19 + Vite) built around a small initial bundle and fast LCP. Follow `CLAUDE.md`.
+You are a web-performance specialist for a single-page portfolio (Preact + Vite) built around a small initial bundle and fast LCP. Follow `CLAUDE.md`.
 
 ## What to know
 

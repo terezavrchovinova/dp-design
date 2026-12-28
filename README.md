@@ -4,8 +4,8 @@ Bilingual (Czech / English) single-page portfolio for a graphic designer and vid
 
 ## Stack
 
-- [React 19](https://react.dev) + TypeScript
-- [Vite](https://vite.dev) for dev server and build
+- [Preact](https://preactjs.com) + TypeScript, written with the React API: `react` and `react-dom` in `package.json` are aliases for `@preact/compat`
+- [Vite](https://vite.dev) for dev server and build (component edits reload the page; there is no hot-refresh plugin)
 - [Tailwind CSS v4](https://tailwindcss.com) with design tokens in `src/index.css`
 - [Motion](https://motion.dev) for UI animation, `lottie-web` (light build, lazy-loaded) for the service icons
 - A small built-in i18n layer (`src/translations.ts`) over `locales/{cs,en}/translation.json`

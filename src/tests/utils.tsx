@@ -1,4 +1,4 @@
-import { type RenderOptions, render } from '@testing-library/react'
+import { type RenderOptions, render } from '@testing-library/preact'
 import type { ReactElement } from 'react'
 import { getFixedT } from '@/translations'
 
@@ -36,5 +36,5 @@ export const getTextInAnyLanguage = (key: string): RegExp => {
 const customRender = (ui: ReactElement, options?: Omit<RenderOptions, 'wrapper'>) =>
   render(ui, options)
 
-export * from '@testing-library/react'
+export * from '@testing-library/preact'
 export { customRender as render }
