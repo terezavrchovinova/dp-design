@@ -33,7 +33,7 @@ The dev server runs at <http://localhost:5173>.
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Biome lint and format check |
 | `npm run lint:fix` | Apply Biome fixes and formatting |
-| `npm test` | Run unit tests once (`test:watch`, `test:ui`, `test:coverage` also available) |
+| `npm test` | Run unit tests once (`test:watch`, `test:coverage` also available) |
 | `npm run test:ci` | Unit tests for CI; the Vercel build runs this before `build` |
 | `npm run test:e2e` | Run Playwright specs on all configured browsers (starts the dev server itself) |
 | `npm run deadcode` | Find unused files, exports and dependencies |
@@ -57,8 +57,6 @@ src/
 e2e/             Playwright specs
 ```
 
-Two Vite plugins in the repo root (`vite-plugin-critical-css.ts`, `vite-plugin-optimize-head.ts`) post-process `dist/index.html`.
-
 ## Editing content
 
 - **Copy:** edit `src/locales/cs/translation.json` and `src/locales/en/translation.json`. Keep both files in step; a missing key falls back to English and then to the key itself.
@@ -80,10 +78,8 @@ More detail is in [`CLAUDE.md`](CLAUDE.md).
 ## Performance
 
 - Below-the-fold sections (`Projects`, `WhatIDo`, `About`, `Contact`) are lazy-loaded.
-- Vendor code is split into separate chunks for React, Motion and Lottie; Analytics and Speed Insights stay in their own lazy chunks.
-- Critical CSS is inlined and the rest loaded asynchronously.
+- The Lottie player, Analytics and Speed Insights stay in their own lazy chunks; the rest of the chunking is Vite's default.
 - Project images are WebP, with separate mobile and desktop sources.
-- `console.*` calls are stripped from production builds.
 
 ## Deployment and CI
 

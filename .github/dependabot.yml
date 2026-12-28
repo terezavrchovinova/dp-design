@@ -4,3 +4,6 @@ updates:
     directory: '/' # Location of package.json
     schedule:
       interval: 'weekly'
+    groups: # One PR for all minor and patch bumps; majors still get their own
+      minor-and-patch:
+        update-types: ['minor', 'patch']

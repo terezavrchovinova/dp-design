@@ -35,7 +35,6 @@ src/
   translations.ts  `useTranslation()`, `getFixedT()`, language store
   tests/        Vitest tests (components/ mirrors src/components, utils/ mirrors src/utils); utils.tsx = test helpers
 e2e/            Playwright specs + utils/translations.ts
-vite-plugin-*.ts  repo-root plugins that rewrite dist/index.html after build
 ```
 
 ## Conventions
@@ -47,11 +46,11 @@ vite-plugin-*.ts  repo-root plugins that rewrite dist/index.html after build
 - **Content & copy:** never hardcode user-facing strings — add them to `locales/{en,cs}/translation.json` (identical key trees) and read via `const { t } = useTranslation()` from `@/translations`. Lookup order: active language → `en` → the default-string argument → the key itself, so a missing key renders as the raw key. There is no interpolation or pluralization. Structured content lives in `data/` (keys and assets only, no text): project `key` → `projects.items.<key>`, service `key` → `whatIDo.services.<key>`.
 - **Complex logic:** keep it pure and in `utils/` with unit tests (see `scrollAnimationPath.ts` / `computeScrollPhase`). Components should mostly wire data to markup.
 - **Types:** no `any`/`unknown` in component or data code — prefer real types (e.g. `LottieAnimationData`). Strict TS is on, including `noUnusedLocals`/`noUnusedParameters`.
-- **Tests:** under `src/tests/` mirroring the source tree; import `render` and `getTextInAnyLanguage` from `@/tests/utils` (the helper matches the cs or en text for a key), never `render` from Testing Library directly. Coverage thresholds: 95% lines/statements, 85% functions/branches (`vitest.config.ts`); `main.tsx`, `App.tsx` and `vite-plugin-*` are excluded and covered only by e2e.
+- **Tests:** under `src/tests/` mirroring the source tree; import `render` and `getTextInAnyLanguage` from `@/tests/utils` (the helper matches the cs or en text for a key), never `render` from Testing Library directly. Coverage thresholds: 95% lines/statements, 85% functions/branches (`vitest.config.ts`); `main.tsx` and `App.tsx` are excluded and covered only by e2e.
 - **Dead code:** `npm run deadcode` (knip) must stay clean. Don't add unused exports — keep helpers internal unless something imports them.
 - **Formatting:** Biome owns formatting for `.ts/.tsx/.js/.jsx` only — never hand-format; run `npm run lint:fix`. It does not check JSON, CSS or Markdown.
 - **Accessibility:** semantic elements + ARIA are expected. The two intentional a11y exceptions are scoped in `biome.json` overrides.
-- **Build plugins:** `vite-plugin-critical-css.ts` and `vite-plugin-optimize-head.ts` regex-edit `dist/index.html` in `writeBundle`; they do nothing in dev. After changing `index.html` or the chunk config, `npm run build` and inspect `dist/index.html`.
+- **Build:** `vite.config.ts` stays on Vite's defaults (minifier, chunking, CSS). Measure first load before and after adding a build option or an HTML-rewriting plugin.
 - **Git:** Conventional Commits (`type(scope): lower-case subject`, e.g. `fix(navbar): …`, `chore(deps): …`); branches are `type/short-slug` (`chore/`, `refactor/`, `design/`, `seo/`).
 
 ## Agents (`.claude/agents/`)
