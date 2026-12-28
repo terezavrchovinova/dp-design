@@ -92,9 +92,9 @@ describe('ScrollAnimation', () => {
     }
 
     it('shows the mid phase label when partially scrolled', () => {
-      // innerHeight defaults to 768; scrollable = 2000 - 768 = 1232.
-      // top = -308 → progress ≈ 0.25 (between 0.15 and 0.35 → phase 2).
-      driveScrollTo(-308, 2000)
+      // innerHeight defaults to 768, so a 1152px section is pinned for 384px and
+      // the animation spans 768px. top = 192 → progress 0.25 → phase 2.
+      driveScrollTo(192, 1152)
       expect(screen.getByText(getTextInAnyLanguage('animation.phase2'))).toBeInTheDocument()
     })
 

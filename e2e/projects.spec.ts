@@ -94,4 +94,21 @@ test.describe('Projects Section', () => {
       await expect(link).toHaveAttribute('aria-label')
     }
   })
+
+  test('should show project titles without hover on touch screens', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    })
+    const page = await context.newPage()
+    await page.goto('/')
+
+    const project = page.locator('#projects a').first()
+    await project.scrollIntoViewIfNeeded()
+    const label = project.getByText(getTextPattern('projects.items.kynez')).locator('..')
+    await expect(label).toHaveCSS('opacity', '1')
+
+    await context.close()
+  })
 })

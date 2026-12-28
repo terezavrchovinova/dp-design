@@ -31,7 +31,7 @@ export const Projects = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View project: ${title}`}
-                className="hover-card group relative block aspect-video overflow-hidden rounded-lg"
+                className="hover-card group relative block aspect-video touch:aspect-auto touch:bg-card overflow-hidden rounded-lg"
               >
                 <picture>
                   <source
@@ -53,20 +53,20 @@ export const Projects = () => {
                     decoding="async"
                     fetchPriority="low"
                     sizes="(max-width: 639px) 100vw, (min-width: 640px) 50vw, 800px"
-                    className="w-full h-full object-cover transition-transform duration-(--duration-slow) group-hover:scale-110"
+                    className="w-full h-full touch:h-auto touch:aspect-video object-cover transition-transform duration-(--duration-slow) group-hover:scale-110"
                   />
                 </picture>
 
                 <div
-                  className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-(--duration-base)"
+                  className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 touch:hidden transition-opacity duration-(--duration-base)"
                   aria-hidden="true"
                 />
 
                 <div
-                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-(--duration-base)"
+                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 touch:static touch:justify-start touch:opacity-100 transition-opacity duration-(--duration-base)"
                   aria-hidden="true"
                 >
-                  <span className="px-5 py-2 text-lg font-semibold text-white bg-black/60 rounded-lg text-center translate-y-3 group-hover:translate-y-0 transition-transform duration-(--duration-base) group-hover:scale-105">
+                  <span className="px-5 py-2 text-lg font-semibold text-white bg-black/60 rounded-lg text-center translate-y-3 group-hover:translate-y-0 touch:px-4 touch:py-3 touch:text-base touch:text-left touch:bg-transparent touch:translate-y-0 transition-transform duration-(--duration-base) group-hover:scale-105">
                     {title}
                   </span>
                 </div>
