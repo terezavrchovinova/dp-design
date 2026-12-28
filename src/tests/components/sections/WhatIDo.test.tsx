@@ -30,16 +30,24 @@ function createIntersectionEntry(
   }
 }
 
+const observeSpy = vi.fn<(element: Element, callback: IntersectionObserverCallback) => void>()
+
+// Motion reuses one observer across renders, so every test shares this class and sets `observeSpy`.
+class MockIntersectionObserver {
+  unobserve = vi.fn()
+  disconnect = vi.fn()
+  takeRecords = vi.fn(() => []) as () => IntersectionObserverEntry[]
+  constructor(private callback: IntersectionObserverCallback) {}
+  observe(element: Element) {
+    observeSpy(element, this.callback)
+  }
+}
+
 describe('WhatIDo', () => {
   beforeEach(() => {
-    // Mock IntersectionObserver
-    globalThis.IntersectionObserver = class IntersectionObserver {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-      takeRecords = vi.fn(() => []) as () => IntersectionObserverEntry[]
-      constructor(public callback: IntersectionObserverCallback) {}
-    } as unknown as typeof IntersectionObserver
+    observeSpy.mockReset()
+    globalThis.IntersectionObserver =
+      MockIntersectionObserver as unknown as typeof IntersectionObserver
   })
 
   afterEach(() => {
@@ -85,15 +93,6 @@ describe('WhatIDo', () => {
   })
 
   it('sets up IntersectionObserver for Lottie animations', () => {
-    const observeSpy = vi.fn()
-    globalThis.IntersectionObserver = class IntersectionObserver {
-      observe = observeSpy
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-      takeRecords = vi.fn(() => []) as () => IntersectionObserverEntry[]
-      constructor(public callback: IntersectionObserverCallback) {}
-    } as unknown as typeof IntersectionObserver
-
     const { unmount } = render(<WhatIDo />)
     // Observer should be set up for lazy loading
     expect(observeSpy).toHaveBeenCalled()
@@ -102,74 +101,27 @@ describe('WhatIDo', () => {
   })
 
   it('handles intersection observer when element becomes visible', () => {
-    let observerCallback: IntersectionObserverCallback | null = null
-    const target = document.createElement('div')
+    const { container } = render(<WhatIDo />)
+    expect(observeSpy).toHaveBeenCalled()
 
-    globalThis.IntersectionObserver = class IntersectionObserver {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-      takeRecords = vi.fn(() => []) as () => IntersectionObserverEntry[]
-      constructor(callback: IntersectionObserverCallback) {
-        observerCallback = callback
+    // Simulate every observed element entering the viewport
+    act(() => {
+      for (const [element, callback] of observeSpy.mock.calls) {
+        callback([createIntersectionEntry(true, element)], {} as IntersectionObserver)
       }
-    } as unknown as typeof IntersectionObserver
+    })
 
-    render(<WhatIDo />)
-
-    // Simulate element entering viewport (isVisible = true) - wrap in act for React state updates
-    if (observerCallback) {
-      const entry = createIntersectionEntry(true, target)
-      const mockObserver = {
-        observe: vi.fn(),
-        unobserve: vi.fn(),
-        disconnect: vi.fn(),
-        takeRecords: vi.fn(() => []) as () => IntersectionObserverEntry[],
-      } as unknown as IntersectionObserver
-      act(() => {
-        ;(observerCallback as IntersectionObserverCallback)([entry], mockObserver)
-      })
-    }
+    expect(container.querySelectorAll('div.size-16 > div.size-16').length).toBeGreaterThan(0)
   })
 
   it('handles intersection observer when element is not visible - tests false branch', () => {
     // Test the false branch: {isVisible && <LazyLottie ... />}
     // isVisible starts as false, so the false branch is executed initially
 
-    // Override the default IntersectionObserver mock from setup.ts
-    // Call callback with isIntersecting: false to explicitly test the false branch
-    let observerCallback: IntersectionObserverCallback | null = null
-    const observedElements: Element[] = []
-    const mockObserver = {
-      observe: vi.fn(),
-      unobserve: vi.fn(),
-      disconnect: vi.fn(),
-      takeRecords: vi.fn(() => []) as () => IntersectionObserverEntry[],
-    } as unknown as IntersectionObserver
-
-    globalThis.IntersectionObserver = class IntersectionObserver {
-      observe = vi.fn((element: Element) => {
-        observedElements.push(element)
-        // Call callback with isIntersecting: false immediately
-        // This explicitly tests the false branch where entry.isIntersecting is false
-        // The condition on line 49: if (entry.isIntersecting) is false
-        // So setIsVisible(true) is never called, keeping isVisible as false
-        // This covers the false branch on line 49-50
-        if (observerCallback) {
-          // Call callback synchronously with isIntersecting: false
-          // This ensures the false branch of the if statement is executed
-          const entry = createIntersectionEntry(false, element)
-          // Type assertion needed because TypeScript can't infer the callback type correctly
-          ;(observerCallback as IntersectionObserverCallback)([entry], mockObserver)
-        }
-      })
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-      takeRecords = vi.fn(() => []) as () => IntersectionObserverEntry[]
-      constructor(callback: IntersectionObserverCallback) {
-        observerCallback = callback
-      }
-    } as unknown as typeof IntersectionObserver
+    // Report every element as not intersecting as soon as it is observed
+    observeSpy.mockImplementation((element, callback) => {
+      callback([createIntersectionEntry(false, element)], {} as IntersectionObserver)
+    })
 
     const { container } = render(<WhatIDo />)
 
@@ -178,8 +130,7 @@ describe('WhatIDo', () => {
     expect(screen.getByText(titlePattern)).toBeInTheDocument()
 
     // Verify that IntersectionObserver was set up and callback was called
-    expect(observedElements.length).toBeGreaterThan(0)
-    expect(observerCallback).not.toBeNull()
+    expect(observeSpy).toHaveBeenCalled()
 
     // Check that Lottie containers exist
     // The LottieAnimation component renders a div with ref (size-16), but no LazyLottie inside

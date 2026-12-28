@@ -9,9 +9,7 @@ const FALLBACK_LANGUAGE: Language = 'en'
 
 /** A node in a translation tree: a leaf string, a list, or a nested object. */
 type TranslationNode =
-  | string
-  | readonly TranslationNode[]
-  | { readonly [key: string]: TranslationNode }
+  string | readonly TranslationNode[] | { readonly [key: string]: TranslationNode }
 
 const resources = { cs, en } as Record<Language, TranslationNode>
 
