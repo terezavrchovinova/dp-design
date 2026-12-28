@@ -44,6 +44,25 @@
   --duration-base: 300ms; /* card / structural hover, scroll-label crossfades */
   --duration-slow: 500ms; /* large moves: project image zoom, mobile-menu open */
   --duration-ambient: 800ms; /* slow ambient fades: scroll-anim glow */
+  --duration-entrance: 400ms; /* first-screen entrances, same as TRANSITIONS.default */
+
+  /* First-screen entrances (navbar, hero). They are CSS, not Motion, so they play on the
+     pre-rendered page before any JavaScript loads. Offsets come from --enter-y. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --animate-enter: enter var(--duration-entrance) var(--ease-out-quart) backwards;
+  --animate-enter-fade: enter-fade var(--duration-entrance) var(--ease-out-quart) backwards;
+
+  @keyframes enter {
+    from {
+      transform: translateY(var(--enter-y, 8px));
+    }
+  }
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+      transform: translateY(var(--enter-y, 8px));
+    }
+  }
 }
 
 html {

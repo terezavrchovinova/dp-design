@@ -10,12 +10,11 @@ You are a dependency-upgrade specialist for a Preact (React API) + TypeScript + 
 
 1. **Survey.** Read `package.json`, run `npm outdated`; split into patch/minor (low risk) and major (breaking-change risk). Dependabot (`.github/dependabot.yml`) already opens weekly npm PRs (minor and patch grouped into one), so check open PRs/branches for overlap.
 2. **Research majors.** For every major jump read the changelog/migration guide (WebFetch/WebSearch). Note breaking changes that touch this codebase. Load-bearing spots to re-check:
-   - **Preact** — `react` and `react-dom` are aliases for `@preact/compat`; keep both on the same version and never replace them with the real React packages. `@types/react*` still provides the types; keep those two in lockstep.
+   - **Preact** — `react` and `react-dom` are aliases for `@preact/compat`; keep both on the same version and `preact-render-to-string` compatible with `preact` and never replace them with the real React packages. `@types/react*` still provides the types; keep those two in lockstep.
    - **Vite** + `@tailwindcss/vite` — the config uses Vite's build defaults. Build and compare the chunk list and sizes.
    - **Tailwind v4** — CSS-first config in `src/index.css` (`@theme`), no JS config.
    - **TypeScript** — project references (`tsconfig.app.json` / `tsconfig.node.json`) are checked by `tsc -b` in `npm run build`; majors can change defaults.
    - **Vitest** with `@vitest/coverage-v8` — same major.
-   - **lottie-web** — `LazyLottie.tsx` imports `lottie-web/build/player/lottie_light`; re-verify that path exists and the build still splits it into its own chunk.
    - **motion** — components use `motion/react` (LazyMotion in `main.tsx`); check API renames.
    - **Biome** — `biome.json` schema and rule names change between majors; run `npx biome migrate` if the schema complains. It formats code files only.
    - **Playwright** — browsers may need `npx playwright install`.

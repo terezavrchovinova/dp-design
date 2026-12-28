@@ -1,3 +1,4 @@
+import { domAnimation, LazyMotion } from 'motion/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 
 const LazyAnalytics = lazy(() =>
@@ -6,8 +7,6 @@ const LazyAnalytics = lazy(() =>
 const LazySpeedInsights = lazy(() =>
   import('@vercel/speed-insights/react').then((m) => ({ default: m.SpeedInsights }))
 )
-
-import './index.css'
 
 import { Footer } from '@/components/layout/Footer'
 import { MobileMenu } from '@/components/layout/MobileMenu'
@@ -34,10 +33,6 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
-  useEffect(() => {
     let wasXl = window.innerWidth >= XL_BREAKPOINT
 
     const handleResize = () => {
@@ -60,7 +55,7 @@ function App() {
   }, [])
 
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       {showVercelScripts && (
         <Suspense fallback={null}>
           <LazyAnalytics />
@@ -92,7 +87,7 @@ function App() {
 
         <Footer />
       </main>
-    </>
+    </LazyMotion>
   )
 }
 
