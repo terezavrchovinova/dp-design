@@ -63,6 +63,22 @@ export const CLEAN_PATH_D = 'M 40 90 C 280 90 580 90 820 90'
 /** End point of the line, where the dot + glow appear. */
 export const END_POINT = { x: 820, y: 90 } as const
 
+/** Fraction of the viewport the section has entered when the animation starts. */
+const ENTRY_START = 0.5
+
+/**
+ * Scroll progress of the section: 0 when its top edge is halfway up the
+ * viewport, 1 when it is about to stop being pinned. Starting before the pin
+ * keeps the pinned stretch short.
+ */
+export function computeScrollProgress(top: number, sectionHeight: number, viewportHeight: number) {
+  const pinned = sectionHeight - viewportHeight
+  // Not pinned at all, e.g. while the section is hidden below the xl breakpoint.
+  if (pinned <= 0) return 0
+  const entry = viewportHeight * ENTRY_START
+  return clamp((entry - top) / (entry + pinned), 0, 1)
+}
+
 /* ── Scroll-progress thresholds (0–1) and animation tuning constants ── */
 const PHASE2_START = 0.35 // chaos fully collapsed; the clean line starts drawing
 const PHASE1_TO_2_AT = 0.15 // label switches from phase 1 → phase 2

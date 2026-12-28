@@ -5,6 +5,7 @@ import {
   CHAOS_STROKE,
   CLEAN_PATH_D,
   computeScrollPhase,
+  computeScrollProgress,
   END_POINT,
   type PhaseLabelKey,
   type SubLabelKey,
@@ -59,9 +60,8 @@ export const ScrollAnimation = () => {
     chaosPath.setAttribute('d', buildChaosPath(0))
 
     const update = () => {
-      const rect = section.getBoundingClientRect()
-      const scrollable = section.offsetHeight - window.innerHeight
-      const progress = scrollable > 0 ? -rect.top / scrollable : 0
+      const { top } = section.getBoundingClientRect()
+      const progress = computeScrollProgress(top, section.offsetHeight, window.innerHeight)
       const phase = computeScrollPhase(progress)
 
       chaosPath.setAttribute('d', phase.chaosPath)
@@ -110,7 +110,7 @@ export const ScrollAnimation = () => {
     <section
       ref={sectionRef}
       id="scroll-animation"
-      className="relative h-[240vh] w-full overflow-x-clip"
+      className="relative h-[150vh] w-full overflow-x-clip"
       aria-hidden="true"
     >
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-dark grid place-items-center">

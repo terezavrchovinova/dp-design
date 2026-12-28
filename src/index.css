@@ -46,6 +46,9 @@
   --duration-ambient: 800ms; /* slow ambient fades: scroll-anim glow */
 }
 
+/* Phones and tablets, where hover styles never show. */
+@custom-variant touch (@media (hover: none), (pointer: coarse));
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));

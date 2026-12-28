@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { buildChaosPath, clamp, computeScrollPhase, ease, lerp } from '@/utils/scrollAnimationPath'
+import {
+  buildChaosPath,
+  clamp,
+  computeScrollPhase,
+  computeScrollProgress,
+  ease,
+  lerp,
+} from '@/utils/scrollAnimationPath'
 
 describe('clamp', () => {
   it('returns the value when within range', () => {
@@ -55,6 +62,23 @@ describe('buildChaosPath', () => {
     // midline at t=1 when amplitude is zero.
     expect(buildChaosPath(0)).toContain('140 52')
     expect(buildChaosPath(1)).toContain('140 90')
+  })
+})
+
+describe('computeScrollProgress', () => {
+  it('stays at 0 until the section is halfway up the viewport', () => {
+    expect(computeScrollProgress(1000, 1500, 1000)).toBe(0)
+    expect(computeScrollProgress(500, 1500, 1000)).toBe(0)
+  })
+  it('is halfway when the section becomes pinned', () => {
+    expect(computeScrollProgress(0, 1500, 1000)).toBe(0.5)
+  })
+  it('reaches 1 when the pin ends and stays there', () => {
+    expect(computeScrollProgress(-500, 1500, 1000)).toBe(1)
+    expect(computeScrollProgress(-900, 1500, 1000)).toBe(1)
+  })
+  it('stays at 0 when the section is hidden and has no height', () => {
+    expect(computeScrollProgress(0, 0, 1000)).toBe(0)
   })
 })
 
