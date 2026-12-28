@@ -1,6 +1,6 @@
 # Project conventions
 
-A bilingual (cs/en) single-page portfolio. React 19 + TypeScript + Vite + Tailwind v4, animated with Motion, copy served by a small custom i18n layer (`src/translations.ts`, not i18next). No backend — all content is static. Hosted on Vercel, deployed from `main`.
+A bilingual (cs/en) single-page portfolio. Preact (through the React API) + TypeScript + Vite + Tailwind v4, animated with Motion, copy served by a small custom i18n layer (`src/translations.ts`, not i18next). No backend — all content is static. Hosted on Vercel, deployed from `main`.
 
 ## Commands
 
@@ -40,13 +40,14 @@ e2e/            Playwright specs + utils/translations.ts
 ## Conventions
 
 - **Imports:** use the `@/` alias (→ `src/`) for cross-directory imports, e.g. `@/constants/motion`, `@/components/ui/Button`. Relative imports are fine only for same-directory or adjacent files (e.g. `data/` → `../assets/`).
+- **Preact:** `react` and `react-dom` in `package.json` are npm aliases for `@preact/compat`, so code, types and libraries keep importing from `react`. Import from `react`, not `preact`. Newer React-only APIs may be missing; check `preact/compat` first. Effect cleanups run after paint, so tests await them with `waitFor`.
 - **Styling:** Tailwind utilities + CSS variables (defined in `src/index.css`). No static inline `style={{}}` (only genuinely dynamic values, e.g. a computed color). **No `!important`** — base element styles live in `@layer base` and shared classes in `@layer components` so utilities win naturally.
 - **Colors:** never hardcode a hex/`rgba()` outside `src/index.css`. Colors are single-sourced as theme tokens; the brand accent and base dark are defined as RGB **channels** (`--accent-rgb`, `--dark-rgb`) so every variant derives from one place — e.g. `rgb(var(--accent-rgb) / 0.3)`, the Tailwind opacity modifier `border-accent/30`, or `fill-accent`. Motion animates to whole-value vars (`var(--btn-glow-primary)`), since it can't resolve a var nested inside a larger string.
 - **Animation:** all timing/easing comes from `src/constants/motion.ts` (`TRANSITIONS`, `STAGGER`) for JS, and `--duration-*` tokens in `src/index.css` for CSS. Don't hardcode durations or cubic-bezier arrays in components.
 - **Content & copy:** never hardcode user-facing strings — add them to `locales/{en,cs}/translation.json` (identical key trees) and read via `const { t } = useTranslation()` from `@/translations`. Lookup order: active language → `en` → the default-string argument → the key itself, so a missing key renders as the raw key. There is no interpolation or pluralization. Structured content lives in `data/` (keys and assets only, no text): project `key` → `projects.items.<key>`, service `key` → `whatIDo.services.<key>`.
 - **Complex logic:** keep it pure and in `utils/` with unit tests (see `scrollAnimationPath.ts` / `computeScrollPhase`). Components should mostly wire data to markup.
 - **Types:** no `any`/`unknown` in component or data code — prefer real types (e.g. `LottieAnimationData`). Strict TS is on, including `noUnusedLocals`/`noUnusedParameters`.
-- **Tests:** under `src/tests/` mirroring the source tree; import `render` and `getTextInAnyLanguage` from `@/tests/utils` (the helper matches the cs or en text for a key), never `render` from Testing Library directly. Coverage thresholds: 95% lines/statements, 85% functions/branches (`vitest.config.ts`); `main.tsx` and `App.tsx` are excluded and covered only by e2e.
+- **Tests:** under `src/tests/` mirroring the source tree; import `render` and `getTextInAnyLanguage` from `@/tests/utils` (the helper matches the cs or en text for a key), never `render` from `@testing-library/preact` directly. Coverage thresholds: 95% lines/statements, 85% functions/branches (`vitest.config.ts`); `main.tsx` and `App.tsx` are excluded and covered only by e2e.
 - **Dead code:** `npm run deadcode` (knip) must stay clean. Don't add unused exports — keep helpers internal unless something imports them.
 - **Formatting:** Biome owns formatting for `.ts/.tsx/.js/.jsx` only — never hand-format; run `npm run lint:fix`. It does not check JSON, CSS or Markdown.
 - **Accessibility:** semantic elements + ARIA are expected. The two intentional a11y exceptions are scoped in `biome.json` overrides.
